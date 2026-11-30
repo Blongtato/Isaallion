@@ -47,7 +47,12 @@ const expectedCompleteCounts = new Map([
   ["Name one of the Harbingers", 6],
   ["Name an upright tarot card or rune", 32],
   ["Name an official challenge", 45],
-  ["Name an unlock awarded for completing a challenge", 47]
+  ["Name an unlock awarded for completing a challenge", 47],
+  ["Name an angel-room item", 64],
+  ["Name a Devil-room item", 94],
+  ["Name an item from the Shop item pool", 97],
+  ["Name an active item from the Devil Room pool", 23],
+  ["Name a familiar found in the Devil Room pool", 16]
 ]);
 
 for (const [prompt, expected] of expectedCompleteCounts) {
