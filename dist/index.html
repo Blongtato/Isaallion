@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#171313">
+  <meta name="description" content="Isaallion: a daily rare-answer trivia descent for Binding of Isaac fans.">
+  <title>Isaallion — Rare Isaac Trivia</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="pixel.css">
+  <link rel="stylesheet" href="panorama.css">
+  <link rel="stylesheet" href="review.css">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <header class="topbar">
+    <button class="icon-button" id="helpButton" aria-label="How to play">?</button>
+    <div class="brand" aria-label="Isaallion">
+      <span class="brand-mark">◉</span>
+      <span>ISAALLION</span>
+    </div>
+    <button class="icon-button" id="statsButton" aria-label="View stats">▥</button>
+  </header>
+
+  <main id="app">
+    <section class="screen home-screen active" id="homeScreen">
+      <div class="hero-art" aria-hidden="true">
+        <img class="isaac-png hero-isaac" src="assets/isaac-marker.png" alt="">
+        <div class="trapdoor"><span></span><i></i><b></b></div>
+      </div>
+      <p class="eyebrow">A DAILY DESCENT INTO OBSCURITY</p>
+      <h1>How deep does<br>your Isaac knowledge go?</h1>
+      <p class="intro">Seven prompts. Twenty-five seconds each. Correct answers descend—rare answers fall farther.</p>
+      <div class="mode-stack">
+        <button class="primary-button" id="dailyButton"><span>DAILY RUN</span><small id="dailyLabel">Basement #1</small></button>
+        <button class="secondary-button" id="endlessButton"><span>ENDLESS DESCENT</span><small>Fresh rooms every run</small></button>
+      </div>
+      <div class="home-meta">
+        <div><strong id="streakHome">0</strong><span>day streak</span></div>
+        <div><strong id="bestHome">0</strong><span>best score</span></div>
+        <div><strong>700</strong><span>max score</span></div>
+      </div>
+      <p class="disclaimer">Unofficial fan project. Not affiliated with Edmund McMillen, Nicalis, or the official game.<br><a href="https://bindingofisaacrebirth.fandom.com/wiki/Chapters" target="_blank" rel="noreferrer">Chapter imagery reference: Binding of Isaac Rebirth Wiki / Fandom</a>.</p>
+    </section>
+
+    <section class="screen game-screen" id="gameScreen">
+      <div class="run-head">
+        <button class="text-button" id="quitButton">QUIT</button>
+        <div class="room-label"><span id="modeLabel">DAILY RUN</span><strong id="roundLabel">ROOM 1 / 7</strong></div>
+        <div class="score-chip"><span>COMBINED SCORE</span><strong id="scoreValue">0</strong><small>/ 700</small></div>
+      </div>
+      <div class="game-chamber" id="gameChamber" data-floor="0">
+        <div class="floor-panorama" id="floorPanorama" aria-hidden="true">
+          <div class="panorama-panel p-basement"><span>BASEMENT</span></div>
+          <div class="panorama-panel p-caves"><span>CAVES</span></div>
+          <div class="panorama-panel p-depths"><span>DEPTHS</span></div>
+          <div class="panorama-panel p-womb"><span>WOMB</span></div>
+          <div class="panorama-panel p-sheol"><span>SHEOL</span></div>
+          <div class="panorama-panel p-cathedral"><span>CATHEDRAL</span></div>
+          <div class="panorama-panel p-chest"><span>CHEST</span></div>
+          <div class="panorama-panel p-dark-room"><span>DARK ROOM</span></div>
+          <div class="panorama-panel p-void"><span>THE VOID</span></div>
+        </div>
+        <div class="panorama-shade" aria-hidden="true"></div>
+        <aside class="descent-map" aria-label="Descent progress">
+          <div class="floor-placard"><span>CURRENT FLOOR</span><strong id="floorName">BASEMENT I</strong></div>
+          <p class="depth-secondary"><strong id="depthValue">0</strong>m deep</p>
+          <div class="shaft">
+            <div class="shaft-depth" id="depthFill"></div>
+            <img class="isaac-png shaft-isaac" id="runner" src="assets/isaac-marker.png" alt="Isaac descent marker">
+            <span class="shaft-top">BASEMENT I</span><span class="shaft-bottom">THE VOID</span>
+          </div>
+          <div class="floor-pips" id="floorPips" aria-hidden="true"></div>
+        </aside>
+        <div class="question-zone">
+          <div class="timer-wrap"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18"></circle><circle id="timerRing" cx="22" cy="22" r="18"></circle></svg><strong id="timerText">25</strong></div>
+          <article class="prompt-card">
+            <p class="prompt-kicker" id="promptKicker">NAME ONE</p>
+            <h2 id="promptText">Loading the room…</h2>
+            <form id="answerForm" autocomplete="off">
+              <label for="answerInput">YOUR ANSWER</label>
+              <div class="answer-row"><input id="answerInput" type="text" maxlength="48" placeholder="Type an answer" spellcheck="false"><button type="submit">DROP</button></div>
+              <p class="feedback" id="feedback" aria-live="polite"></p>
+            </form>
+          </article>
+        </div>
+      </div>
+      <div class="tier-strip" aria-label="Answer quality tiers"><span>10<br><i>QUALITY 0</i></span><span>30<br><i>QUALITY 1</i></span><span>50<br><i>QUALITY 2</i></span><span>75<br><i>QUALITY 3</i></span><span>100<br><i>QUALITY 4</i></span></div>
+    </section>
+
+    <section class="screen results-screen" id="resultsScreen">
+      <p class="eyebrow">RUN COMPLETE</p>
+      <div class="result-sigil" id="resultSigil">†</div>
+      <h1 id="resultTitle">The Basement remembers.</h1>
+      <p class="result-score"><strong id="finalScore">0</strong><span>COMBINED SCORE / 700</span><small id="finalDepth">0m reached</small></p>
+      <div class="result-grid" id="resultGrid"></div>
+      <section class="answer-sheet" aria-labelledby="answerSheetTitle">
+        <p class="eyebrow">RUN BREAKDOWN</p>
+        <h2 id="answerSheetTitle">Every accepted answer</h2>
+        <p class="answer-sheet-intro">Open a question to compare your answer with its full Quality list.</p>
+        <div class="answer-review" id="answerReview"></div>
+      </section>
+      <div class="result-actions"><button class="primary-button" id="shareButton"><span>SHARE RESULT</span><small>Copy spoiler-free grid</small></button><button class="secondary-button" id="againButton"><span>DESCEND AGAIN</span><small>Play endless mode</small></button></div>
+      <button class="text-button centered" id="homeButton">BACK TO CELLAR</button>
+    </section>
+  </main>
+
+  <dialog id="infoDialog"><button class="dialog-close" data-close aria-label="Close">×</button><h2>How to descend</h2><p>Each room asks for one thing from <em>The Binding of Isaac</em>. Type any accepted answer before time runs out.</p><ol><li>Correct answers earn 10–100 points.</li><li>The less obvious the answer, the deeper you fall.</li><li>Wrong answers cost no points—keep trying.</li></ol><p>Daily Run is the same seven prompts for everyone. Endless Descent reshuffles the full question pool.</p></dialog>
+  <dialog id="statsDialog"><button class="dialog-close" data-close aria-label="Close">×</button><h2>Run history</h2><div class="stats-panel"><div><strong id="statPlayed">0</strong><span>played</span></div><div><strong id="statBest">0</strong><span>best score</span></div><div><strong id="statStreak">0</strong><span>streak</span></div></div><button class="danger-link" id="resetStats">Reset local stats</button></dialog>
+  <script src="game.js"></script>
+</body>
+</html>
